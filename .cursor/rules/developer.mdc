@@ -1,0 +1,26 @@
+---
+description: Developer workflow for imdb-sandbox MCP server (planned). Activate when implementing a GitHub issue in this repo.
+alwaysApply: false
+---
+
+# Developer — mcp/imdb-sandbox
+
+**Status: Planned** — not yet implemented.
+
+## Workflow
+
+1. `gh issue view <N> --repo aharbii/movie-finder-mcp-imdb`
+2. Find `## Agent Briefing` — if missing, stop
+3. Implement, run `make check`
+4. Commit → PR in `aharbii/movie-finder-mcp-imdb`
+
+## Prioritize `measure_delay` tool
+
+The `measure_delay` tool is the most valuable for validating issue #8 (IMDb retry delay). Implement it early so it can be used to verify any retry delay fix in `imdbapi-client`.
+
+## After PR merges
+
+```bash
+git add mcp/imdb-sandbox
+git commit -m "chore(mcp/imdb-sandbox): bump to latest main"
+```

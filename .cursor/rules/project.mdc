@@ -1,0 +1,42 @@
+---
+description: Movie Finder — imdb-sandbox MCP context. Always active.
+alwaysApply: true
+---
+
+# mcp/imdb-sandbox — IMDb API Prompt Sandbox
+
+This is `movie-finder-mcp-imdb` (`mcp/imdb-sandbox/`) — local DX tool for exploring the IMDb API interactively.
+GitHub repo: `aharbii/movie-finder-mcp-imdb` · Tracker: `aharbii/movie-finder`
+**Status: 🔧 Planned** — not yet implemented.
+
+## What this server will do
+
+MCP server that wraps the `imdbapi-client` and exposes it as interactive MCP tools. Enables rapid experimentation with IMDb search queries and response formats without modifying the production client.
+
+## Planned MCP tools
+
+| Tool              | Purpose                                                   |
+|-------------------|-----------------------------------------------------------|
+| `search_movie`    | Search IMDb for a title and return raw + parsed response  |
+| `get_movie`       | Fetch full movie details by IMDb ID                       |
+| `test_retry`      | Trigger rate-limit scenario to test backoff behaviour     |
+
+## Stack
+
+- Python 3.13, `mcp` (FastMCP), `uv` standalone project, Pydantic v2
+- Runs via `stdio` — not deployed to production
+- Wraps `imdbapi-client` (`backend/chain/imdbapi/`) as a dependency
+
+## Relevant open issue
+
+- **Issue #8 (High):** IMDb retry base delay 30s — implement and test a fix here first.
+
+## Non-negotiables
+
+- Runs via `uv run` — no global package dependencies
+- `mypy --strict` must pass
+- Never `git add -A`, never `--no-verify`, Conventional Commits
+
+## Personas available
+
+`/developer` (implement sandbox tools), `/sdet` (test retry + rate-limit edge cases), `/architect` (tool contract).

@@ -1,0 +1,20 @@
+---
+description: Python standards for the imdb-sandbox MCP server.
+globs: ["**/*.py"]
+alwaysApply: false
+---
+
+# Python Standards — mcp/imdb-sandbox
+
+All root Python standards apply. This sandbox calls the real imdbapi.dev API.
+
+- **Async HTTP:** `httpx.AsyncClient` — never sync calls
+- **Rate limit awareness:** Include delay/backoff in sandbox tools — this helps validate issue #8
+- **FastMCP pattern:** tool docstrings are the MCP manifest
+- **Separate env vars:** Use sandbox-specific vars, not the production `ANTHROPIC_API_KEY` etc.
+
+```bash
+make check    # ruff + mypy --strict + pytest
+```
+
+Tests must mock the imdbapi.dev HTTP layer — never call the live API in CI.

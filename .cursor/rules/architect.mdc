@@ -1,0 +1,27 @@
+---
+description: Architect context for the imdb-sandbox MCP server. Activate when planning tools, designing the IMDb API sandbox, or evaluating prompt strategies for movie enrichment.
+alwaysApply: false
+---
+
+# Architect — mcp/imdb-sandbox
+
+## Role in architecture
+
+**Status: Planned** — sandbox for testing IMDb API queries and prompt strategies before they go into the `chain/enrich_imdb` node. Reduces iteration time by allowing prompt evaluation without running the full LangGraph pipeline.
+
+## Planned tools
+
+| Tool (planned) | Purpose |
+|----------------|---------|
+| `search_movie` | Search imdbapi.dev and return raw + parsed results |
+| `test_prompt` | Run a movie description through an enrichment prompt |
+| `compare_results` | Compare two search strategies side-by-side |
+| `measure_delay` | Time the actual IMDb API response including retries |
+
+## Key dependency
+
+Issue #8 (IMDb retry base delay 30s) — the `measure_delay` tool will be essential for validating any retry delay fix. Prioritize this tool.
+
+## Constraint
+
+This is a DX sandbox — it will call the real `imdbapi.dev` API. Ensure rate limit awareness. Do not bundle production secrets — use separate sandbox env vars.
